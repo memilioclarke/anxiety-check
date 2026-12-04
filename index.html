@@ -38,14 +38,15 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;cursor:pointer}
 .chip.sm{padding:6px 12px;font-size:14px}
+.chip.l1{background:#F4B6C6;border-color:#E58AA5;color:#432633}.chip.l2{background:#D96A8E;border-color:#D96A8E;color:#2a0f1a}.chip .mk{font-size:9px;margin-left:5px;letter-spacing:1px}
 .chip.on{border-color:var(--accent);background:var(--accent);color:var(--on)}
 .btn{border:0;background:var(--btn);color:var(--on);border-radius:16px;padding:12px 16px;font:inherit;font-weight:650;margin-top:8px;box-shadow:0 4px 14px rgba(201,86,125,.25)}
-.btn.okb{background:#C9567D;color:#fff}.btn.badb{background:#7a6478;color:#fff}
+.btn.okb{background:#F4B6C6;color:#432633}.btn.badb{background:#A82846;color:#fff}
 .jr{width:100%;margin-top:10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:inherit;line-height:1.5;resize:vertical}
 details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
 #ov{display:none;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:24px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #ov.show{display:flex;animation:fadein .35s ease-out}
-#ov.ok{background:rgba(201,86,125,.86)}#ov.bad{background:rgba(112,90,110,.9)}
+#ov.ok{background:rgba(244,182,198,.92);color:#432633}#ov.bad{background:rgba(168,40,70,.93)}
 #ov svg{width:min(46vw,230px);height:auto;animation:pop .25s ease-out}
 #ov .bt{font-size:34px;font-weight:600}#ov .st{font-size:18px;max-width:320px}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -76,25 +77,30 @@ input.f{width:100%;padding:12px;margin-bottom:8px;border-radius:12px;border:1px 
 </main>
 <div id="ov" role="status" aria-live="polite"></div>
 <script>
-var COLORS=["#FFF0E3","#FBD9E0","#F4B6C6","#E58AA5","#C9567D"];
+var COLORS=["#FFF0E3","#FBD9E0","#F4B6C6","#E58AA5","#D96A8E"];
 var PK="peach_";
 var PR=["The hardest moment today","One brave thing I did","Something I almost said but didn’t"];
 var STARTERS=[["The hardest part was…","I felt it in my…","I wish I could have…"],["Today I was brave when…","It was scary because…","Afterwards I felt…"],["I almost said…","I held back because…","If I had said it, maybe…"]];
 var FEEL=["Nervous","Embarrassed","Overwhelmed","Frustrated","Sad","Left out","Worried","Proud","Calm","Happy","Excited","Not sure","Mixed up"];
 var SECS=[
 {name:"Last night",items:[
-{id:"fall",t:"Falling asleep",h:"Ages = lying there more than an hour.",l:["Instant","Easy","A while","Hard","Ages"],ic:"stopwatch"}]},
+{id:"fall",t:"Falling asleep",h:"Ages = lying there more than an hour.",l:["Instant","Easy","A while","Hard","Ages"],ic:"stopwatch"},
+{id:"wake",t:"How hard it was to wake up",h:"Couldn’t = I really, really couldn’t get up.",l:["Popped up","Easy","Slow","Hard","Couldn’t"],ic:"wake"}]},
 {name:"Today",items:[
-{id:"mood",t:"Mood",h:"Overall, the weather inside.",l:["Sunny","Okay","Meh","Gray","Stormy"],ic:"weather"},
-{id:"over",t:"Feeling overwhelmed",h:"Tipping over = too much all at once.",l:["Calm","A little","Full","Too much","Tipping over"],ic:"scale"},
-{id:"worry",t:"How big my worries were",h:"Huge = took up my whole head.",l:["Tiny","Small","Medium","Big","Huge"],ic:"balloon"},
-{id:"people",t:"Worried what people thought of me",h:"All day = I kept checking how others saw me.",l:["Not at all","A little","Some","A lot","All day"],ic:"eyes"},
-{id:"enough",t:"“Not good enough” thoughts",h:"Thoughts that I wasn’t good enough or did it wrong.",l:["Not at all","A little","Some","A lot","All the time"],ic:"sstar"},
-{id:"body",t:"Where I felt it in my body",h:"Tap every place that felt tight, achy, fluttery or hot.",multi:["Nowhere","Tummy","Chest","Head","Achy","Shaky","Hot","Tight"]},
+{id:"moodb",t:"Mood: my best moment",h:"How happy was my best part of the day?",l:["Very happy","Happy","Okay","Sad","Very sad"],ic:"cow"},
+{id:"moodw",t:"Mood: my worst moment",h:"How low was my hardest part of the day?",l:["Very happy","Happy","Okay","Sad","Very sad"],ic:"cow"},
+{id:"overb",t:"Overwhelmed: my best moment",h:"Tipping over = too much all at once.",l:["Calm","A little","Full","Too much","Tipping over"],ic:"scale"},
+{id:"overw",t:"Overwhelmed: my worst moment",h:"Tipping over = too much all at once.",l:["Calm","A little","Full","Too much","Tipping over"],ic:"scale"},
+{id:"worryb",t:"How big my worries were: best moment",h:"Huge = took up my whole head.",l:["Tiny","Small","Medium","Big","Huge"],ic:"balloon"},
+{id:"worryw",t:"How big my worries were: worst moment",h:"Huge = took up my whole head.",l:["Tiny","Small","Medium","Big","Huge"],ic:"balloon"},
 {id:"words",t:"Finding words for my feelings",h:"No words = I couldn’t find any.",l:["Easy","Mostly easy","Hard","Very hard","No words"],ic:"bubble"},
+{id:"peopleV",t:"How loud: worrying what people thought of me",h:"They’re often there. How loud or hard to ignore were they today?",l:["Whisper","Quiet","Medium","Loud","Shouting"],ic:"eyes"},
+{id:"enoughV",t:"How loud: “not good enough” thoughts",h:"How loud or hard to ignore were they today?",l:["Whisper","Quiet","Medium","Loud","Shouting"],ic:"sstar"},
+{id:"bodyAM",t:"Where I felt it in my body: morning",h:"Tap once for a little (light pink), twice for a lot (dark pink), a third time to clear.",levels:["Nowhere","Tummy","Chest","Head","Achy","Shaky","Hot","Tight"],ex:"Nowhere"},
+{id:"bodyPM",t:"Where I felt it in my body: afternoon",h:"Afternoon and evening. Once = a little, twice = a lot, a third time to clear.",levels:["Nowhere","Tummy","Chest","Head","Achy","Shaky","Hot","Tight"],ex:"Nowhere"},
+{id:"okask",t:"Asked grown-ups to say it’s OK",h:"Like “Are you sure it’s fine?” or “Are you mad at me?”",l:["None","A few","Lots"],ic:"oks",ci:[0,2,4]},
 {id:"shared3",t:"I shared a feeling with someone",h:"Anyone counts, even a little.",l:["Yes","Wanted to but didn’t","No"],ic:"heart",ci:[0,2,4]},
-{id:"brave",t:"Worry and bravery",h:"Tap what fits. Both can be true on the same day.",multi:["I did more than one brave thing","I did something brave","Neither","I avoided something","I avoided more than one thing"],ex:"Neither",sw:true,ic:"brave",groups:[["I avoided something","I avoided more than one thing"],["I did something brave","I did more than one brave thing"]]},
-{id:"okask",t:"Asked grown-ups to say it’s OK",h:"Like “Are you sure it’s fine?” or “Are you mad at me?”",l:["None","A few","Lots"],ic:"oks",ci:[0,2,4]}]}
+{id:"brave",t:"Worry and bravery",h:"Tap what fits. Both can be true on the same day.",multi:["I did more than one brave thing","I did something brave","Neither","I avoided something","I avoided more than one thing"],ex:"Neither",sw:true,ic:"brave",groups:[["I avoided something","I avoided more than one thing"],["I did something brave","I did more than one brave thing"]]}]}
 ];
 function f1(x){return Math.round(x*10)/10}
 function sec(cx,cy,r,f){if(f>=.999)return "M"+(cx-r)+" "+cy+"A"+r+" "+r+" 0 1 1 "+(cx+r)+" "+cy+"A"+r+" "+r+" 0 1 1 "+(cx-r)+" "+cy+"Z";var a=2*Math.PI*f;return "M"+cx+" "+cy+"L"+cx+" "+(cy-r)+"A"+r+" "+r+" 0 "+(f>.5?1:0)+" 1 "+f1(cx+r*Math.sin(a))+" "+f1(cy-r*Math.cos(a))+"Z"}
@@ -141,13 +147,29 @@ oks:function(k){var B='M1 1.5Q1 0 2.5 0H9.5Q11 0 11 1.5V6Q11 7.5 9.5 7.5H5L3 9.5
  if(k===0)return '<g transform="translate(4.8 5.8) scale(1.3)" stroke-width="1.1"><path d="'+B+'" stroke-dasharray="1.6 1.6"/></g>';
  if(k===1)return bub(1.5,2.5,.9,1.6)+bub(11,11,.9,1.6);
  return [[2,1],[12.5,1],[7,8],[1.5,15],[12.5,15]].map(function(p){return bub(p[0],p[1],.62,2.1)}).join("")},
+wake:function(k){var H='<path d="M3 16H21"/><path d="M6 19.5H18" stroke-opacity=".5"/>',R=function(cx,cy,r1,r2,n,a0,a1){var o='';for(var j=0;j<n;j++){var t=(a0+(a1-a0)*j/(n-1))*Math.PI/180;o+='<path d="M'+f1(cx+r1*Math.cos(t))+' '+f1(cy-r1*Math.sin(t))+'L'+f1(cx+r2*Math.cos(t))+' '+f1(cy-r2*Math.sin(t))+'"/>'}return o};
+ return H+[
+ '<circle cx="12" cy="8.6" r="3.6"/>'+R(12,8.6,5.4,7.2,5,0,180)+R(12,8.6,5.4,7.2,2,225,315),
+ '<circle cx="12" cy="12" r="3.4"/>'+R(12,12,5.2,6.8,5,20,160),
+ '<path d="M8.6 16A3.4 3.4 0 0 1 15.4 16"/>'+R(12,16,5.2,6.8,5,20,160),
+ '<path d="M10.2 16A1.8 1.8 0 0 1 13.8 16"/>'+R(12,16,3.6,4.8,3,50,130),
+ '<path d="M13.5 5.5h4l-4 4h4M7.5 9.5h2.6l-2.6 2.8h2.6"/>'][k]},
+cow:function(k){var up=k<2,ears=k<2?['<ellipse cx="3.6" cy="8.6" rx="2.6" ry="1.6" transform="rotate(-35 3.6 8.6)"/><ellipse cx="20.4" cy="8.6" rx="2.6" ry="1.6" transform="rotate(35 20.4 8.6)"/>',0][0]:(k===2?'<ellipse cx="3" cy="11.2" rx="2.6" ry="1.6"/><ellipse cx="21" cy="11.2" rx="2.6" ry="1.6"/>':'<ellipse cx="3.4" cy="13.4" rx="2.6" ry="1.6" transform="rotate(55 3.4 13.4)"/><ellipse cx="20.6" cy="13.4" rx="2.6" ry="1.6" transform="rotate(-55 20.6 13.4)"/>');
+ var base=ears+'<path d="M7.4 6Q6.6 3.2 8.6 2.6M16.6 6Q17.4 3.2 15.4 2.6"/><ellipse cx="12" cy="12.4" rx="8" ry="7.6"/><ellipse cx="12" cy="16.6" rx="4.4" ry="3.2"/><path d="M10.6 15.4h.01M13.4 15.4h.01" stroke-width="1.8"/><path d="M6.4 9.4Q8 8 8.6 9.8Q7.8 11.2 6.4 9.4Z" fill="currentColor" fill-opacity=".35" stroke="none"/>';
+ var f=[
+ '<path d="M7.8 11.4Q9 9.8 10.2 11.4M13.8 11.4Q15 9.8 16.2 11.4"/><path d="M9.8 17.4Q12 20 14.2 17.4"/><circle cx="6.2" cy="14" r="1" fill="currentColor" fill-opacity=".3" stroke="none"/><circle cx="17.8" cy="14" r="1" fill="currentColor" fill-opacity=".3" stroke="none"/>',
+ '<path d="M9 11.2h.01M15 11.2h.01" stroke-width="2"/><path d="M10.4 17.6Q12 19 13.6 17.6"/>',
+ '<path d="M9 11.2h.01M15 11.2h.01" stroke-width="2"/><path d="M10.6 17.8h2.8"/>',
+ '<path d="M9 11.6h.01M15 11.6h.01" stroke-width="2"/><path d="M7.6 10.6L10.2 9.4M16.4 10.6L13.8 9.4"/><path d="M10.4 18.6Q12 17.2 13.6 18.6"/>',
+ '<path d="M7.8 11.4Q9 12.6 10.2 11.4M13.8 11.4Q15 12.6 16.2 11.4"/><path d="M8.6 13.2v2.4M15.4 13.2v2.4" stroke-opacity=".7"/><path d="M10 18.8Q12 16.8 14 18.8"/>'][k];
+ return base+f},
 weather:function(k){var c='<path d="M7 17H17A3.5 3.5 0 0 0 17 10A5 5 0 0 0 7.5 11A3 3 0 0 0 7 17Z"/>';return [
 '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
 '<circle cx="9" cy="8" r="3"/><path d="M9 2v1M3 8h1M4.8 3.8l.7.7M13.2 3.8l-.7.7M8 19H17A3 3 0 0 0 17 13A4.5 4.5 0 0 0 9 14A2.5 2.5 0 0 0 8 19Z"/>',
 c,c+'<path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/>',c+'<path d="M12 18l-2 3h3l-2 3"/>'][k]}
 };
 function cidx(i,k){return i.ci?i.ci[k]:(i.two?(k?4:0):k)}
-function icon(i,k){var col=cidx(i,k)<4?"#4a2634":"#FFFFFF";
+function icon(i,k){var col="#2a0f1a";
  return '<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" style="color:'+col+'" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+IC[i.ic](k)+'</svg>'}
 function cowG(m){var mouth=m?'M28 49.5Q32 53.5 36 49.5':'M28 52Q32 48 36 52';
  return '<g stroke="#4a2634" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'
@@ -170,7 +192,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
 function ds(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function today(){return ds(new Date())}
 function entry(){return data[ds(cur)]||(data[ds(cur)]={})}
-function answered(e,i){var v=e[i.id];return i.multi?(v&&v.length>0):v!==undefined}
+function answered(e,i){var v=e[i.id];return i.levels?(v&&Object.keys(v).length>0):i.multi?(v&&v.length>0):v!==undefined}
 function half(i){return !i.multi&&!i.two&&i.l.length===5}
 function sel(v,k){return v!==undefined&&Math.abs(v-k)<=0.5}
 function lbl(i,v){return v%1?i.l[Math.floor(v)]+" to "+i.l[Math.ceil(v)]:i.l[v]}
@@ -187,6 +209,10 @@ function medTap(id,n){var i=byId(id),e=entry(),a=e[id]||[],ex=i.ex||i.multi[0];
   if(k>-1)a.splice(k,1);
   else{(i.groups||[]).forEach(function(g){if(g.indexOf(n)>-1)a=a.filter(function(x){return g.indexOf(x)<0})});a.push(n)}}
  e[id]=a;save();render()}
+function lvlTap(id,n){var i=byId(id),e=entry(),a=e[id]||{},ex=i.ex;
+ if(n===ex){a=a[ex]?{}:{};if(!(e[id]&&e[id][ex]))a[ex]=1}
+ else{delete a[ex];var c=a[n]||0;if(c>=2)delete a[n];else a[n]=c+1}
+ if(Object.keys(a).length)e[id]=a;else delete e[id];save();render()}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function jget(){var e=entry();return e.journal||(e.journal={p:-1,x:""})}
 function journalHTML(){var j=jget(),h='<h2>Journal</h2><div class="card"><div class="t">Write if you want to</div><div class="h">Pick a prompt, or just write. This goes to Mom. The “Just for me” box below does not.</div><div class="chips">';
@@ -208,7 +234,9 @@ function render(){
   s.items.forEach(function(i){
    var ok=answered(e,i);if(ok)n++;
    h+='<div class="card'+(ok?" done":"")+'"><div class="t">'+i.t+'</div><div class="h">'+i.h+'</div>';
-   if(i.multi&&i.sw){h+='<div class="row sw">';i.multi.forEach(function(m,k){
+   if(i.levels){h+='<div class="chips">';i.levels.forEach(function(m){var c=(e[i.id]||{})[m]||0;
+    h+='<button class="chip'+(c?" l"+c:"")+'" data-id="'+i.id+'" data-lv="'+m+'" aria-label="'+m+(c===1?", a little":c===2?", a lot":"")+'">'+m+(c&&m!==i.ex?'<span class="mk" aria-hidden="true">'+(c===1?"●":"●●")+'</span>':"")+'</button>'});h+='</div>'}
+   else if(i.multi&&i.sw){h+='<div class="row sw">';i.multi.forEach(function(m,k){
     h+='<button class="opt'+((e[i.id]||[]).indexOf(m)>-1?" on":"")+'" data-id="'+i.id+'" data-med="'+m+'"><span class="dot" style="background:'+COLORS[k]+'">'+icon(i,k)+'</span><span class="lb">'+m+'</span></button>'});h+='</div>'}
    else if(i.multi){h+='<div class="chips">';i.multi.forEach(function(m){
     h+='<button class="chip'+((e[i.id]||[]).indexOf(m)>-1?" on":"")+'" data-id="'+i.id+'" data-med="'+m+'">'+m+'</button>'});h+='</div>'}
@@ -221,6 +249,7 @@ function render(){
  document.getElementById("fill").style.width=(n/ALL.length*100)+"%";
  document.getElementById("cnt").textContent=n+" of "+ALL.length+(n===ALL.length?" – all done":" · partial is fine, skip anything");
  f.querySelectorAll(".opt[data-v]").forEach(function(b){b.onclick=function(){tapOpt(b.dataset.id,+b.dataset.v)}});
+ f.querySelectorAll("[data-lv]").forEach(function(b){b.onclick=function(){lvlTap(b.dataset.id,b.dataset.lv)}});
  f.querySelectorAll("[data-med]").forEach(function(b){b.onclick=function(){medTap(b.dataset.id,b.dataset.med)}});
  var jt=document.getElementById("jt");jt.value=jget().x||"";
  function add(t){var v=jt.value;jt.value=v+(v&&!/\s$/.test(v)?" ":"")+t+" ";jget().x=jt.value;save()}
@@ -245,8 +274,8 @@ function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_
 function b64(t){return btoa(unescape(encodeURIComponent(t)))}
 function unb64(t){return decodeURIComponent(escape(atob(t.replace(/\s/g,""))))}
 function toFile(d){var e=data[d]||{},o={date:d,updated:new Date().toISOString(),entries:{},scales:{}};
- ALL.forEach(function(i){var k=slug(i.t);if(!i.multi)o.scales[k]=i.l;if(!answered(e,i))return;
-  o.entries[k]=i.multi?e[i.id]:{value:e[i.id],label:lbl(i,e[i.id])}});
+ ALL.forEach(function(i){var k=slug(i.t);if(!i.multi&&!i.levels)o.scales[k]=i.l;if(i.levels)o.scales[k]={taps:"1 = a little, 2 = a lot"};if(!answered(e,i))return;
+  o.entries[k]=i.levels?Object.keys(e[i.id]).map(function(m){return m===i.ex?m:m+(e[i.id][m]>1?": a lot":": a little")}):i.multi?e[i.id]:{value:e[i.id],label:lbl(i,e[i.id])}});
  if(e.journal&&(e.journal.x||"").trim())o.journal={prompt:e.journal.p>-1?PR[e.journal.p]:null,text:e.journal.x};
  return JSON.stringify(o,null,2)}
 function gh(path,opt){opt=opt||{};opt.cache="no-store";
@@ -265,7 +294,7 @@ async function loadRemote(d){if(!CFG||LOADED[d]||DIRTY.indexOf(d)>-1)return;LOAD
  try{var r=await gh("entries/"+d+".json");if(!r.ok)return;
   var o=JSON.parse(unb64((await r.json()).content)),e=entry(),ch=false;
   ALL.forEach(function(i){var v=o.entries&&o.entries[slug(i.t)];if(v===undefined||e[i.id]!==undefined)return;
-   e[i.id]=i.multi?v:(i.l.indexOf(v.label)>-1?i.l.indexOf(v.label):v.value);ch=true});
+   e[i.id]=i.levels?(function(){var m={};v.forEach(function(x){var q=x.split(": ");m[q[0]]=q[1]==="a lot"?2:1});return m})():i.multi?v:(i.l.indexOf(v.label)>-1?i.l.indexOf(v.label):v.value);ch=true});
   if(o.journal&&!(e.journal&&e.journal.x)){e.journal={p:o.journal.prompt?PR.indexOf(o.journal.prompt):-1,x:o.journal.text||""};ch=true}
   if(ch){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(x){}render()}}catch(e){}}
 function show(){render();loadRemote(ds(cur))}
@@ -273,7 +302,7 @@ var msg=document.getElementById("msg"),su=document.getElementById("setup");
 document.getElementById("repo").value=CFG?CFG.repo:"";
 if(!CFG)su.open=true;
 var ovT;
-function cowArt(ok){var badge=ok?'<path d="M62 56l4.5 4.5L74.5 51" stroke="#C9567D" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M63 51l10 10M73 51l-10 10" stroke="#7a6478" stroke-width="3" fill="none" stroke-linecap="round"/>';
+function cowArt(ok){var badge=ok?'<path d="M62 56l4.5 4.5L74.5 51" stroke="#D96A8E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M63 51l10 10M73 51l-10 10" stroke="#A82846" stroke-width="3" fill="none" stroke-linecap="round"/>';
  return '<svg viewBox="0 0 84 70"><g transform="translate(8 0)">'+cowG(ok?1:0)+'</g><circle cx="68" cy="56" r="12" fill="#fff"/>'+badge+'</svg>'}
 function hideFlash(){var ov=document.getElementById("ov"),b=document.getElementById("save");clearTimeout(ovT);ov.className="";b.className="btn";b.textContent="Save"}
 function flash(ok,why){var ov=document.getElementById("ov"),b=document.getElementById("save");
