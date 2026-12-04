@@ -72,7 +72,6 @@ input.f{width:100%;padding:12px;margin-bottom:8px;border-radius:12px;border:1px 
 <input class="f" id="repo" placeholder="your-username/private-repo-name">
 <input class="f" id="tok" type="password" placeholder="Access token">
 <button class="btn" id="cfgsave">Save setup</button>
-<button class="btn" id="cfglink" style="margin-left:6px">Copy setup link for another device</button>
 </div></details>
 </main>
 <div id="ov" role="status" aria-live="polite"></div>
@@ -294,10 +293,6 @@ document.getElementById("cfgsave").onclick=function(){
  if(!r||(!t&&!CFG)){msg.textContent="Enter the repo and token.";return}
  CFG={repo:r,token:t||CFG.token};try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}
  document.getElementById("tok").value="";msg.textContent="Setup saved. Tap Save to test.";su.open=false};
-document.getElementById("cfglink").onclick=function(){
- if(!CFG){msg.textContent="Save setup first.";return}
- var u=location.origin+location.pathname+"#setup="+btoa(JSON.stringify(CFG));
- try{navigator.clipboard.writeText(u);msg.textContent="Setup link copied. It contains the token: treat it like a password."}catch(e){msg.textContent=u}};
 show();
 </script>
 </body>
